@@ -1,3 +1,17 @@
 spring:
   application:
     name: blog
+  config:
+    import: optional:file:./.env.properties
+  datasource:
+    url: "jdbc:mysql://localhost:3306/blog?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true"
+    username: ${BLOG_DB_USERNAME:blog}
+    password: ${BLOG_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+server:
+  port: 8081
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
